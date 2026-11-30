@@ -18,7 +18,7 @@ Este documento no es un tutorial genérico: registra el proceso real de colabora
 | Rutas           | 6 páginas + 3 Route Handlers                                    |
 | Contenido       | 25 destinos, 6 categorías, 11 departamentos                     |
 | Claves privadas | 0                                                               |
-| Despliegue      | Vercel (GitHub Integration)                                     |
+| Despliegue      | Vercel — https://pulgarcito.vercel.app                          |
 
 El resultado es una aplicación estática en su mayoría, con islas de interactividad para filtros, mapa, clima y favoritos. La intención estética fue alejarse del típico blog de viajes y acercarse a una revista editorial: fondo oscuro, tipografía serif de gran escala, fotografía a sangre y acentos de lava y océano.
 
@@ -422,7 +422,15 @@ rutas respondan con el status correcto.
 
 **Solución:** se añadió `src/proxy.ts`, que valida el slug contra el dataset y reescribe a `/_not-found` antes del render. Ahora responde `404` real.
 
-### 10.6 Favoritos e hidratación
+### 10.6 El 404 volvió a fallar en producción
+
+**Síntoma:** en local, `/destinos/no-existe` respondía `404`, pero en Vercel respondía `200` con la UI de “no encontrado”.
+
+**Causa:** el rewrite de `proxy.ts` a `/_not-found` conservaba el status `200` del shell prerenderizado en el adaptador de Vercel.
+
+**Solución:** se añadió `{ status: 404 }` al `NextResponse.rewrite`. El rewrite sigue mostrando la página personalizada, pero ahora el status es correcto en producción.
+
+### 10.7 Favoritos e hidratación
 
 **Síntoma:** leer `localStorage` en un efecto provocaba renders en cascada y el linter de React lo marcaba como error.
 
@@ -480,12 +488,14 @@ Pruebas de interacción con Chrome headless + Puppeteer:
 
 ## 12. Despliegue
 
-El repositorio se publica en GitHub y se conecta a Vercel mediante la integración de GitHub. No se configuran secretos: la aplicación solo usa APIs abiertas. Al cerrar esta bitácora, el despliegue queda pendiente de importar el repositorio en Vercel; la URL de producción se documenta en el README cuando existe.
+El repositorio se publicó en GitHub y se conectó a Vercel mediante la integración de GitHub. No se configuraron secretos: la aplicación solo usa APIs abiertas. La URL de producción es **https://pulgarcito.vercel.app**.
+
+El dominio `pulgarcito.vercel.app` se asignó automáticamente al proyecto. La primera versión quedó detrás de Vercel Authentication; se cambió la protección a **Standard Protection** para que el dominio de producción fuera público y los previews siguieran privados.
 
 Variables de producción:
 
 ```text
-NEXT_PUBLIC_SITE_URL=https://<dominio-final>
+NEXT_PUBLIC_SITE_URL=https://pulgarcito.vercel.app
 ```
 
 El resto de la configuración es automática. El build de Vercel ejecuta `next build` y publica las rutas estáticas y las funciones de API.

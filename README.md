@@ -8,7 +8,7 @@
 
 ## Demo
 
-- **Producción:** pendiente de conectar el repositorio en Vercel. La URL se añade aquí al completar el despliegue.
+- **Producción:** [pulgarcito.vercel.app](https://pulgarcito.vercel.app)
 - **Repositorio:** [github.com/DJeovannyZ/pulgarcito](https://github.com/DJeovannyZ/pulgarcito)
 
 ## Qué incluye
@@ -69,9 +69,9 @@ Todas las respuestas son JSON y usan `Cache-Control` para permitir caché en el 
 Ejemplos:
 
 ```bash
-curl "https://TU-DOMINIO.vercel.app/api/destinations?category=playa"
-curl "https://TU-DOMINIO.vercel.app/api/destinations/suchitoto"
-curl "https://TU-DOMINIO.vercel.app/api/weather?lat=13.4936&lon=-89.3836"
+curl "https://pulgarcito.vercel.app/api/destinations?category=playa"
+curl "https://pulgarcito.vercel.app/api/destinations/suchitoto"
+curl "https://pulgarcito.vercel.app/api/weather?lat=13.4936&lon=-89.3836"
 ```
 
 Ejemplo de respuesta del catálogo:
