@@ -1,1 +1,257 @@
 @import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  --color-canvas: #0a0908;
+  --color-panel: #12100e;
+  --color-panel-2: #191512;
+  --color-line: #2a2420;
+  --color-cream: #f4efe6;
+  --color-muted: #a89f93;
+  --color-ember: #e8622c;
+  --color-ember-soft: #f08a5d;
+  --color-lagoon: #2fb8a6;
+  --color-gold: #d9a441;
+  --color-moss: #8a9a6b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-cream);
+  }
+
+  ::selection {
+    background-color: var(--color-ember);
+    color: var(--color-canvas);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ember);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-canvas);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-line);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a322c;
+  }
+}
+
+@layer utilities {
+  .container-page {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .container-page {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-shadow-hero {
+    text-shadow: 0 2px 28px rgba(0, 0, 0, 0.55);
+  }
+
+  .animate-rise {
+    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-fade {
+    animation: fade 0.8s ease-out both;
+  }
+
+  .delay-1 {
+    animation-delay: 0.08s;
+  }
+
+  .delay-2 {
+    animation-delay: 0.16s;
+  }
+
+  .delay-3 {
+    animation-delay: 0.24s;
+  }
+
+  .delay-4 {
+    animation-delay: 0.32s;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Leaflet: adaptado al tema oscuro de Pulgarcito */
+.leaflet-container {
+  background: var(--color-canvas);
+  font-family: var(--font-sans);
+  color: var(--color-cream);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--color-panel-2);
+  color: var(--color-cream);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 1rem;
+  padding: 0;
+  overflow: hidden;
+}
+
+.leaflet-popup-content {
+  margin: 0;
+  width: 240px !important;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  color: var(--color-muted);
+  top: 6px;
+  right: 6px;
+  font-size: 20px;
+}
+
+.leaflet-control-attribution {
+  background: rgba(10, 9, 8, 0.8) !important;
+  color: var(--color-muted) !important;
+  font-size: 10px;
+}
+
+.leaflet-control-attribution a {
+  color: var(--color-ember) !important;
+}
+
+.leaflet-bar {
+  border: 1px solid var(--color-line);
+}
+
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background: var(--color-panel-2);
+  color: var(--color-cream);
+  border-color: var(--color-line);
+}
+
+.leaflet-bar a:hover {
+  background: var(--color-line);
+}
+
+.pulgarcito-marker {
+  background: transparent;
+  border: 0;
+}
+
+.pulgarcito-marker span {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 3px solid var(--color-canvas);
+  box-shadow:
+    0 0 0 2px rgba(244, 239, 230, 0.35),
+    0 8px 20px rgba(0, 0, 0, 0.5);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.pulgarcito-marker:hover span {
+  transform: scale(1.2);
+}
+
+.pulgarcito-marker.is-active span {
+  transform: scale(1.35);
+  box-shadow:
+    0 0 0 4px rgba(232, 98, 44, 0.3),
+    0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.marker-playa span {
+  background: #38bdf8;
+}
+
+.marker-pueblo span {
+  background: #fbbf24;
+}
+
+.marker-arqueologia span {
+  background: #fb923c;
+}
+
+.marker-volcan span {
+  background: #fb7185;
+}
+
+.marker-naturaleza span {
+  background: #34d399;
+}
+
+.marker-lago span {
+  background: #22d3ee;
+}
