@@ -16,7 +16,7 @@ export function proxy(request: NextRequest) {
     }
 
     if (!destinationSlugs.has(slug)) {
-      return NextResponse.rewrite(new URL("/_not-found", request.url));
+      return NextResponse.rewrite(new URL("/_not-found", request.url), { status: 404 });
     }
   }
 
