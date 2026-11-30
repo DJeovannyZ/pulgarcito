@@ -484,6 +484,20 @@ Pruebas de interacción con Chrome headless + Puppeteer:
 - Menú móvil visible, con altura completa y cierre al navegar.
 - 0 errores de consola.
 
+### Verificación en producción
+
+Sobre **https://pulgarcito.vercel.app**:
+
+- Las seis rutas y las tres APIs responden con el status esperado.
+- `/destinos/no-existe` devuelve `404` real con la página personalizada.
+- El catálogo muestra 25 tarjetas; “volcán” devuelve 9 resultados.
+- Un favorito guardado en el catálogo aparece en `/favoritos`.
+- La ficha de Suchitoto renderiza el clima en vivo (31 °C durante la prueba).
+- El mapa carga 25 marcadores y el deep link `?destino=el-tunco` enfoca el destino.
+- El menú móvil ocupa el viewport y cierra al navegar.
+- 0 errores de consola.
+- Open Graph se sirve como PNG de 1200 × 630; el sitemap contiene 29 URLs y el optimizador de imágenes responde `200`.
+
 ---
 
 ## 12. Despliegue
